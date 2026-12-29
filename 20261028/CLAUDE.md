@@ -25,8 +25,22 @@
 @Agents.md
 @Docs\AI-Standards\GeneralRules.md
 @Docs\Claude\ClaudeCodeRules.md
-@Docs\Documentaion\Github Issue Rule.md
 @Docs\TechSpec.md
+
+## 스킬 호출
+
+### Github Issue 등록시
+
+- `github-issue` 스킬을 호출해 진행한다. 규칙 문서를 직접 불러오지 않는다.
+
+## 서브에이전트 호출
+
+> 호출 시점과 절차는 `Docs\Claude\WorkflowRules.md`의 `5. 작업`, `5-1. 검수`, `5-2. 기술문서 작성·검수`를 따른다.
+
+- `developer` : 승인된 브리핑 범위의 소스코드 작업 담당 (`.claude/agents/developer.md`)
+- `reviewer` : `developer` 산출물의 규칙 준수 검수 담당, 읽기 전용 (`.claude/agents/reviewer.md`)
+- `tech-writer` : 검수 통과한 산출물의 기술문서 작성 담당, `Docs/TechDocs/`에만 작성 (`.claude/agents/tech-writer.md`)
+- `doc-reviewer` : 기술문서와 실제 구현 대조 및 규칙 준수 검수 담당, 읽기 전용 (`.claude/agents/doc-reviewer.md`)
 
 ## 온디맨드 참조 (매 세션 읽지 않음 - 해당 작업을 할 때만 읽음)
 
@@ -37,3 +51,7 @@
 ### 이미지 생성시
 
 @Docs\AI-Standards\ImageRules.md
+
+### 기술문서 작성·검수시
+
+- `Docs\Documentation\TechDocRules.md` (양식 : `Docs\Template\TechDocTemplate.md`)
